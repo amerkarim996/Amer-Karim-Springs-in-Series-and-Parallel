@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الزنبركات على التوالي والتوازي</title>
+<meta name="description" content="توصيل الزنبركات: الثابت المكافئ على التوالي والتوازي، وإزاي القوة أو الاستطالة بتتوزع، وليه التوازي أصلب من التوالي.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#3f4448; --dim:#7f858a; --teal:#2f8f8a; --amber:#a8762f; --line:rgba(160,175,175,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #dcf0ee 0%, rgba(220,240,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #f8efdc 0%, rgba(248,239,220,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f3f8f8 0%, rgba(243,248,248,0) 65%),
+      linear-gradient(180deg, #fcfefe 0%, #f8faf9 52%, #fdf9f4 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--teal); }
+  .sub { margin:0 auto; max-width:700px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(130,150,150,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--amber); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:100px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(47,143,138,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.four { grid-template-columns:repeat(4,1fr); } .out.three { grid-template-columns:repeat(3,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#4a5555; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--teal); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:84px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الزنبركات</span></h1>
+  <p class="sub">على التوالي القوة واحدة والاستطالات بتتجمع، وعلى التوازي الاستطالة واحدة والقوى بتتجمع، والصفحة بتحسب الثابت المكافئ في الحالتين.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. على التوالي</h2>
+    <p class="formula ltr">1/k = 1/k₁ + 1/k₂</p>
+    <p class="hint">الثابتين بالنيوتن/متر، والقوة المسلّطة بالنيوتن.</p>
+    <div class="row">
+      <span class="field"><label for="s1">k₁ (N/m)</label><input type="number" id="s1" value="100" step="10"></span>
+      <span class="field"><label for="s2">k₂ (N/m)</label><input type="number" id="s2" value="200" step="10"></span>
+      <span class="field"><label for="sf">القوة (N)</label><input type="number" id="sf" value="10" step="1"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">الثابت المكافئ (N/m)</div><div class="v" id="seqOut">-</div></div>
+      <div class="cell"><div class="k">الاستطالة الكلية (m)</div><div class="v" id="stotOut">-</div></div>
+      <div class="cell"><div class="k">استطالة الأول (m)</div><div class="v" id="se1Out">-</div></div>
+      <div class="cell"><div class="k">استطالة التاني (m)</div><div class="v" id="se2Out">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. على التوازي</h2>
+    <p class="formula ltr">k = k₁ + k₂</p>
+    <p class="hint">نفس الثابتين، لكن الاستطالة هي اللي بتتحدد والقوى بتتوزع.</p>
+    <div class="row">
+      <span class="field"><label for="p1">k₁ (N/m)</label><input type="number" id="p1" value="100" step="10"></span>
+      <span class="field"><label for="p2">k₂ (N/m)</label><input type="number" id="p2" value="200" step="10"></span>
+      <span class="field"><label for="px">الاستطالة (m)</label><input type="number" id="px" value="0.1" step="0.05"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">الثابت المكافئ (N/m)</div><div class="v" id="peqOut">-</div></div>
+      <div class="cell"><div class="k">القوة الكلية (N)</div><div class="v" id="ptotOut">-</div></div>
+      <div class="cell"><div class="k">قوة الأول (N)</div><div class="v" id="pf1Out">-</div></div>
+      <div class="cell"><div class="k">قوة التاني (N)</div><div class="v" id="pf2Out">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. زنبركات متطابقة</h2>
+    <p class="formula ltr">k_series = k/n , k_parallel = n k</p>
+    <p class="hint">عدد الزنبركات المتطابقة وثابت الواحد، والنسبة بين التوازي والتوالي بتطلع مربع العدد.</p>
+    <div class="row">
+      <span class="field"><label for="n">العدد n</label><input type="number" id="n" value="3" step="1"></span>
+      <span class="field"><label for="k">k (N/m)</label><input type="number" id="k" value="100" step="10"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">التوالي (N/m)</div><div class="v" id="isOut">-</div></div>
+      <div class="cell"><div class="k">التوازي (N/m)</div><div class="v" id="ipOut">-</div></div>
+      <div class="cell"><div class="k">النسبة بينهم</div><div class="v" id="irOut">-</div></div>
+      <div class="cell"><div class="k">عدد الزنبركات</div><div class="v" id="inOut">-</div></div>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '—';
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function clear(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function note(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function run1() {
+    try {
+      var r = Springs.series([Number($('s1').value), Number($('s2').value)], Number($('sf').value));
+      $('seqOut').innerHTML = '<b>' + fmt(r.equivalent) + '</b>';
+      $('stotOut').textContent = fmt(r.totalExtension);
+      $('se1Out').textContent = fmt(r.extensions[0]);
+      $('se2Out').textContent = fmt(r.extensions[1]);
+      note('msg1', 'الثابت المكافئ ' + iso(fmt(r.equivalent) + ' N/m') + '، والاستطالة الكلية ' + iso(fmt(r.totalExtension) + ' m') + '، وهي مجموع استطالة الزنبركين.');
+    } catch (e) { clear(['seqOut', 'stotOut', 'se1Out', 'se2Out'], 'msg1', e); }
+  }
+
+  function run2() {
+    try {
+      var r = Springs.parallel([Number($('p1').value), Number($('p2').value)], Number($('px').value));
+      $('peqOut').innerHTML = '<b>' + fmt(r.equivalent) + '</b>';
+      $('ptotOut').textContent = fmt(r.totalForce);
+      $('pf1Out').textContent = fmt(r.forces[0]);
+      $('pf2Out').textContent = fmt(r.forces[1]);
+      note('msg2', 'الثابت المكافئ ' + iso(fmt(r.equivalent) + ' N/m') + '، والقوة الكلية ' + iso(fmt(r.totalForce) + ' N') + ' موزعة على الزنبركين.');
+    } catch (e) { clear(['peqOut', 'ptotOut', 'pf1Out', 'pf2Out'], 'msg2', e); }
+  }
+
+  function run3() {
+    try {
+      var r = Springs.identical(Number($('n').value), Number($('k').value));
+      $('isOut').innerHTML = '<b>' + fmt(r.seriesEquivalent) + '</b>';
+      $('ipOut').textContent = fmt(r.parallelEquivalent);
+      $('irOut').textContent = fmt(r.ratio);
+      $('inOut').textContent = fmt(r.count);
+      note('msg3', 'التوالي ' + iso(fmt(r.seriesEquivalent) + ' N/m') + ' والتوازي ' + iso(fmt(r.parallelEquivalent) + ' N/m') + '، فالنسبة ' + iso(fmt(r.ratio)) + ' وهي مربع العدد ' + iso(fmt(r.count)) + '.');
+    } catch (e) { clear(['isOut', 'ipOut', 'irOut', 'inOut'], 'msg3', e); }
+  }
+
+  function all() { run1(); run2(); run3(); }
+  ['s1', 's2', 'sf', 'p1', 'p2', 'px', 'n', 'k'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
