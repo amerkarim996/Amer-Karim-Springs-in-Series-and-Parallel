@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-springs-in-series-and-parallel",
+  "version": "1.0.0",
+  "description": "Springs in Arabic: the equivalent stiffness in series and in parallel, how the load and the extension divide, and why n identical springs in parallel are n squared times stiffer than in series",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "springs", "hooke", "stiffness", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
